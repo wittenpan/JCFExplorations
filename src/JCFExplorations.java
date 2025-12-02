@@ -1,3 +1,5 @@
+import java.util.Map.Entry;
+
 import components.naturalnumber.NaturalNumber;
 
 /**
@@ -34,8 +36,8 @@ public final class JCFExplorations {
      *  the nearest integer); all other employees have the same salary]
      * </pre>
      */
-    public static void giveRaise(components.map.Map<String, Integer> map,
-            char initial, int raisePercent) {
+    public static void giveRaise(components.map.Map<String, Integer> map, char initial,
+            int raisePercent) {
         assert map != null : "Violation of: map is not null";
         assert raisePercent > 0 : "Violation of: raisePercent > 0";
 
@@ -68,12 +70,17 @@ public final class JCFExplorations {
      *  the nearest integer); all other employees have the same salary]
      * </pre>
      */
-    public static void giveRaise(java.util.Map<String, Integer> map,
-            char initial, int raisePercent) {
+    public static void giveRaise(java.util.Map<String, Integer> map, char initial,
+            int raisePercent) {
         assert map != null : "Violation of: map is not null";
         assert raisePercent > 0 : "Violation of: raisePercent > 0";
 
         // TODO - fill in body
+        for (Entry<String, Integer> entry : map.entrySet()) {
+            if (entry.getKey().charAt(0) == initial) {
+                entry.setValue(entry.getValue() + entry.getValue() * raisePercent);
+            }
+        }
 
     }
 

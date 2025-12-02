@@ -1,6 +1,9 @@
 import java.util.Map.Entry;
+import java.util.Set;
 
 import components.naturalnumber.NaturalNumber;
+//import components.set.Set;
+import components.set.Set1L;
 
 /**
  * Simple class to experiment with the Java Collections Framework and how it
@@ -36,13 +39,19 @@ public final class JCFExplorations {
      *  the nearest integer); all other employees have the same salary]
      * </pre>
      */
-    public static void giveRaise(components.map.Map<String, Integer> map, char initial,
+    private static void giveRaise(components.map.Map<String, Integer> map, char initial,
             int raisePercent) {
-        assert map != null : "Violation of: map is not null";
-        assert raisePercent > 0 : "Violation of: raisePercent > 0";
-
-        // TODO - fill in body
-
+        Set<String> names = new Set1L<String>();
+        for (components.map.Map.Pair<String, Integer> x : map) {
+            if (x.key().charAt(0) == (initial)) {
+                names.add(x.key());
+            }
+        }
+        for (String name : names) {
+            int salary = map.value(name);
+            map.remove(name);
+            map.add(name, salary * (raisePercent));
+        }
     }
 
     /**
@@ -97,7 +106,14 @@ public final class JCFExplorations {
     public static void incrementAll(components.set.Set<NaturalNumber> set) {
         assert set != null : "Violation of: set is not null";
 
-        // TODO - fill in body
+        Set<NaturalNumber> copySet = set.newInstance();
+        for (NaturalNumber x : set) {
+            NaturalNumber newNum = x.newInstance();
+            newNum.copyFrom(x);
+            newNum.increment();
+            copySet.add(newNum);
+        }
+        set.transferFrom(copySet);
 
     }
 
@@ -119,8 +135,18 @@ public final class JCFExplorations {
     public static void incrementAll(java.util.Set<NaturalNumber> set) {
         assert set != null : "Violation of: set is not null";
 
-        // TODO - fill in body
-
+        Set<NaturalNumber> copySet = set;
+        for (NaturalNumber x : set) {
+            NaturalNumber newNum = x.newInstance();
+            newNum.copyFrom(x);
+            newNum.increment();
+            copySet.add(newNum);
+        }
+        set.clear();
+        for (NaturalNumber x : copySet) {
+            set.add(x);
+        }
+        copySet.clear();
     }
 
 }
